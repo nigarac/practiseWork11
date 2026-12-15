@@ -38,70 +38,42 @@ namespace practiseWork11.Classes
 
             printResult.Text = $"{_students.Count()}";
         }
+
         public string PrintNames()
         {
-            string PrintNames = "";
-            for (int i = 0; i < _students.Count; i++)
-            {
-                PrintNames += $"{(_students[i].Trim())} ";
-            }
-            return PrintNames;
+            return PrintNames(",");
         }
-        public string PrintNames(string separator = ",")
+
+        public string PrintNames(string separator)
         {
-            string PrintNames = "";
-            for (int i = 0; i < _students.Count; i++)
-            {
-                PrintNames += $"{(_students[i].Trim())}"+separator;
-            }
-            return PrintNames;
+            return PrintNames(separator, false, false);
         }
-        public string PrintNames(char separator = ',')
+
+        public string PrintNames(char separator)
         {
-            string PrintNames = "";
-            for (int i = 0; i < _students.Count; i++)
-            {
-                PrintNames += $"{(_students[i].Trim())}" + separator;
-            }
-            separator = ',';
-            return PrintNames;
+            return PrintNames(separator.ToString());
         }
-        public string PrintNames(bool sort,string separator = ",")
+
+        public string PrintNames(string separator, bool sort)
         {
-            string PrintNames = "";
-
-            _students.Sort();
-            for (int i = 0; i < _students.Count; i++)
-            {
-                PrintNames += $"{(_students[i].Trim())}" + separator;
-            }
-            separator = ",";
-
-            return PrintNames;
-        }               
-        public string PrintNames(bool sort, bool reverse, string separator = ",")
-        {
-            string PrintNames = "";
-            _students.Sort();
-            _students.Reverse();
-            for (int i = 0; i < _students.Count; i++)
-            {
-                PrintNames += $"{(_students[i].Trim())}" + separator;
-            }
-            separator = ",";
-
-            return PrintNames;
+            return PrintNames(separator, sort, false);
         }
-        public string PrintNames(int MaxCount, string separator = ",")
+
+        public string PrintNames(string separator, bool sort, bool reverse)
         {
+            var names = _students.Select(name => name.Trim()).ToList();
+            if (sort) names.Sort();
+            if (reverse) names.Reverse();
 
-            string PrintNames = "";
-            for (int i = 0; i < MaxCount; i++)
-            {
-                PrintNames += $"{(_students[i].Trim())}" + separator;
-            }
+            if (string.IsNullOrEmpty(separator)) separator = ",";
+            return string.Join(separator, names);
+        }
 
-            return PrintNames;
+        public string PrintNames(string separator, int maxCount)
+        {
+            if (string.IsNullOrEmpty(separator)) separator = ",";
+            var names = _students.Take(maxCount).Select(name => name.Trim());
+            return string.Join(separator, names);
         }
     }
 }

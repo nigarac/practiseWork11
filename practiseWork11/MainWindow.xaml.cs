@@ -49,14 +49,14 @@ namespace practiseWork11
             string result = "";
             if (int.TryParse(maxCount.Text, out int maxCount2) && maxCount2 > 0 && razdelitell != "")
             {
-                result = object1.PrintNames(maxCount2, razdelitell);
+                result = object1.PrintNames(razdelitell, maxCount2);
             }
             else if (int.TryParse(maxCount.Text, out int maxCount3) && maxCount3 > 0 && razdelitell == "")
-            { result = object1.PrintNames(maxCount3); razdelitell = ",";}
+            { result = object1.PrintNames(",", maxCount3); razdelitell = ",";}
             else if (reversee && sort)
-            { result = object1.PrintNames(sort, reversee, razdelitell); }
+            { result = object1.PrintNames(razdelitell, sort, reversee); }
             else if (reversee == false && sort == true)
-            { result = object1.PrintNames(sort, razdelitell); }
+            { result = object1.PrintNames(razdelitell, sort); }
             else if (razdelitel.Text != "")
             { result = object1.PrintNames(razdelitell); }
             else if (razdelitel.Text == "")
