@@ -1,95 +1,104 @@
-﻿using System.Collections.Generic;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using practiseWork11.Classes;
 
 namespace practiseWork11
 {
-    /// <summary>
-    /// Логика взаимодействия для MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
-    {            
-        List<string> listStudents = new List<string>();
-        StudentRepo object1;
+    {
+        private readonly StudentRepo students = new StudentRepo();
+
         public MainWindow()
         {
             InitializeComponent();
-            object1 = new StudentRepo(listStudents);
+            UpdateList();
         }
 
-        bool sort = false;
-        bool reversee = false;
+        private void UpdateList()
+        {
+            listBox.ItemsSource = students.GetNames();
+            studentCount.Text = "Студентов: " + students.Count;
+            methodName.Text = "";
+            printResult.Text = students.Count == 0 ? "Список студентов пуст" : "";
+        }
 
         private void addClick(object sender, RoutedEventArgs e)
         {
-            object1.AddName($"{FIO.Text}");
+            if (!students.AddName(FIO.Text))
+            {
+                MessageBox.Show(string.IsNullOrWhiteSpace(FIO.Text)
+                    ? "Введите ФИО" : "Такой студент уже есть в списке");
+                return;
+            }
+            FIO.Clear();
+            UpdateList();
         }
 
         private void clearList_Click(object sender, RoutedEventArgs e)
         {
-            object1.Clear(listStudents);
-            maxCount.Text = "";
-            razdelitel.Text = "";
+            students.Clear();
+            maxCount.Clear();
+            comboBox.SelectedIndex = 0;
+            razdelitel.Clear();
+            UpdateList();
         }
 
         private void clearStudentButton(object sender, RoutedEventArgs e)
         {
-            object1.RemoveName(FIO.Text);
+            if (listBox.SelectedItem is string fio)
+            {
+                students.RemoveName(fio);
+                UpdateList();
+            }
+            else MessageBox.Show("Выберите студента в списке");
         }
 
         private void printList_Click(object sender, RoutedEventArgs e)
         {
-            listBox.Items.Clear();
-            if(sortOnFIO.IsChecked==true)
-                sort = true;
-            if(reverse.IsChecked==true)
-                reversee = true;
-            string razdelitell = razdelitel.Text;
-            string result = "";
-            if (int.TryParse(maxCount.Text, out int maxCount2) && maxCount2 > 0 && razdelitell != "")
+            methodName.Text = "";
+            if (students.Count == 0)
             {
-                result = object1.PrintNames(razdelitell, maxCount2);
-            }
-            else if (int.TryParse(maxCount.Text, out int maxCount3) && maxCount3 > 0 && razdelitell == "")
-            { result = object1.PrintNames(",", maxCount3); razdelitell = ",";}
-            else if (reversee && sort)
-            { result = object1.PrintNames(razdelitell, sort, reversee); }
-            else if (reversee == false && sort == true)
-            { result = object1.PrintNames(razdelitell, sort); }
-            else if (razdelitel.Text != "")
-            { result = object1.PrintNames(razdelitell); }
-            else if (razdelitel.Text == "")
-            {
-                razdelitell = ",";
-                result = object1.PrintNames(razdelitell);
-
-            }
-            printResult.Text = result;
-            string[] studentsForListBox= result.Split(razdelitell.ToCharArray());
-            for (int i = 0; i < studentsForListBox.Length; i++)
-            {
-                listBox.Items.Add(studentsForListBox[i]);
+                printResult.Text = "Список студентов пуст";
+                return;
             }
 
+            string separator = razdelitel.Text;
+            bool sort = sortOnFIO.IsChecked == true;
+            bool backwards = reverse.IsChecked == true;
+            string parameters;
+
+            if (!string.IsNullOrWhiteSpace(maxCount.Text))
+            {
+                if (!int.TryParse(maxCount.Text, out int limit) || limit <= 0)
+                {
+                    printResult.Text = "Введите целое число больше нуля";
+                    return;
+                }
+                printResult.Text = students.PrintNames(separator, limit);
+                parameters = "string separator, int maxCount";
+            }
+            else if (backwards)
+            {
+                printResult.Text = students.PrintNames(separator, sort, true);
+                parameters = "string separator, bool sort, bool reverse";
+            }
+            else if (sort)
+            {
+                printResult.Text = students.PrintNames(separator, true);
+                parameters = "string separator, bool sort";
+            }
+            else
+            {
+                printResult.Text = students.PrintNames(separator);
+                parameters = "string separator";
+            }
+            methodName.Text = "Вызван метод PrintNames(" + parameters + ")";
         }
 
-        private void comboBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        private void comboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (comboBox.SelectedItem is ComboBoxItem selectedItem && comboBox.SelectedIndex > 0)
-            {
-                razdelitel.Text = selectedItem.Content.ToString();
-            }
-        }
-
-        private void sortOnFIO_Checked(object sender, RoutedEventArgs e)
-        {
-            sort = true ;
-        }
-
-        private void reverse_Checked(object sender, RoutedEventArgs e)
-        {
-            reversee = true;
+            if (comboBox.SelectedItem is ComboBoxItem item)
+                razdelitel.Text = item.Tag as string ?? "";
         }
     }
 }

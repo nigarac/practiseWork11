@@ -1,42 +1,46 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
-using System.Windows.Controls;
-using System.Windows.Documents;
-
 
 namespace practiseWork11.Classes
 {
     public class StudentRepo
     {
-        private List<string> _students = new List<string>();
-        public StudentRepo(List<string> students)
+        private readonly List<string> _students = new List<string>();
+
+        public StudentRepo()
         {
-            _students = students;
+            _students.Add("Петров Иван Олегович");
+            _students.Add("Алексеева Анна Игоревна");
+            _students.Add("Смирнов Павел Андреевич");
+            _students.Add("Волкова Мария Денисовна");
+            _students.Add("Орлов Олег Антонович");
         }
-        public void AddName(string FIO)
+
+        public int Count => _students.Count;
+
+        public bool AddName(string fio)
         {
-            _students.Add(FIO);
+            if (string.IsNullOrWhiteSpace(fio)) return false;
+            fio = fio.Trim();
+            if (_students.Contains(fio, StringComparer.CurrentCultureIgnoreCase)) return false;
+            _students.Add(fio);
+            return true;
         }
-        public void RemoveName(string FIO)
+
+        public void RemoveName(string fio)
         {
-            _students.Remove(FIO);
+            _students.Remove(fio);
         }
-        public void Clear(List<string> Students)
+
+        public void Clear()
         {
             _students.Clear();
         }
-        public void GetNames(ListBox listBox)
-        {
-            for (int i = 0; i < _students.Count; i++)
-            {
-                listBox.Items.Add(_students[i]);
-            }
 
-        }
-        public void Count(TextBlock printResult)
+        public List<string> GetNames()
         {
-
-            printResult.Text = $"{_students.Count()}";
+            return _students.ToList();
         }
 
         public string PrintNames()

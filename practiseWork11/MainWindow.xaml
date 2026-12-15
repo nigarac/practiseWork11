@@ -5,64 +5,61 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:practiseWork11"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        <TextBox
-            Margin="32,37,564,348"
-            x:Name="FIO"
-            Text="Фамилия Имя Отчество"/>
-        <Button
-            Margin="32,124,564,261"
-            Content="Добавить"
-            Click="addClick"/>
-        <ListBox
-            Margin="32,217,564,30"
-            x:Name="listBox"/>
-        <TextBox
-            Margin="285,37,311,348"
-            x:Name="razdelitel"/>
-        <ComboBox
-            Margin="285,124,311,261"
-            x:Name="comboBox"
-            SelectedIndex="0" 
-            SelectionChanged="comboBox_SelectionChanged">
-            <ComboBoxItem Content="Выберите разделить" />
-            <ComboBoxItem Content=" " />
-            <ComboBoxItem Content=", " />
-            <ComboBoxItem Content="//" />
-        </ComboBox>
-            <CheckBox
-            Margin="285,217,311,168"
-            x:Name="sortOnFIO"
-                Content="Сортировка" Checked="sortOnFIO_Checked"/>
-        <CheckBox
-            Margin="285,295,311,90"
-            x:Name="reverse"
-            Content="Перевернутый" Checked="reverse_Checked"/>
-        <Button
-            x:Name="printList"
-            Margin="285,344,311,41"
-            Content="Вывести список" Click="printList_Click"/>
-        <TextBlock
-            Margin="564,37,32,348"
-            x:Name="printResult"/>
-        <Button
-            x:Name="clearList"
-            Margin="541,344,55,41"
-            Content="Очистить список" 
-            Click="clearList_Click"/>
-        <Label
-            Margin="541,192,55,192"
-            x:Name="idStudent"
-            Content="Введите номер ученика"/>
-        <Button
-            x:Name="clearStudent"
-            Margin="541,281,55,104"
-            Content="Очистить выбранного ученика" 
-            Click="clearStudentButton"/>
-        <TextBox
-            Margin="541,124,55,260"
-            x:Name="maxCount"
-            Text="Введите максимальное количество"/>
+        Title="MainWindow" Height="450" Width="800" MinHeight="440" MinWidth="780">
+    <Grid Margin="24,20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid Margin="0,0,16,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <StackPanel>
+                <TextBlock Text="Фамилия Имя Отчество"/>
+                <TextBox x:Name="FIO" Height="30" Margin="0,6,0,12" VerticalContentAlignment="Center"/>
+                <Button Content="Добавить" Height="34" Click="addClick"/>
+                <TextBlock x:Name="studentCount" Margin="0,18,0,6"/>
+            </StackPanel>
+            <ListBox Grid.Row="1" x:Name="listBox"/>
+        </Grid>
+        <DockPanel Grid.Column="1" Margin="8,0,8,0">
+            <Button DockPanel.Dock="Bottom" x:Name="printList" Height="34"
+                    Content="Вывести список" Click="printList_Click"/>
+            <StackPanel>
+                <TextBlock Text="Разделитель"/>
+                <TextBox x:Name="razdelitel" Height="30" Margin="0,6,0,12" AcceptsReturn="True" VerticalContentAlignment="Center"/>
+                <ComboBox x:Name="comboBox" SelectedIndex="0" Height="34"
+                          SelectionChanged="comboBox_SelectionChanged">
+                    <ComboBoxItem Content="Выберите разделитель"/>
+                    <ComboBoxItem Content="Запятая (,) " Tag=","/>
+                    <ComboBoxItem Content="Точка с запятой ( ; )" Tag=";"/>
+                    <ComboBoxItem Content="Вертикальная черта ( | )" Tag=" | "/>
+                    <ComboBoxItem Content="Тире ( — )" Tag=" — "/>
+                    <ComboBoxItem Content="Пробел" Tag="&#32;"/>
+                    <ComboBoxItem Content="Перенос строки" Tag="&#10;"/>
+                    <ComboBoxItem Content="//" Tag="//"/>
+                </ComboBox>
+                <CheckBox x:Name="sortOnFIO" Content="Сортировать по ФИО" Margin="0,22,0,16"/>
+                <CheckBox x:Name="reverse" Content="Обратный порядок"/>
+                <TextBlock Text="Максимальное количество" Margin="0,22,0,6"/>
+                <TextBox x:Name="maxCount" Height="30" VerticalContentAlignment="Center"/>
+            </StackPanel>
+        </DockPanel>
+        <DockPanel Grid.Column="2" Margin="16,0,0,0">
+            <Button DockPanel.Dock="Bottom" x:Name="clearList" Height="34"
+                    Content="Очистить список" Click="clearList_Click"/>
+            <Button DockPanel.Dock="Bottom" x:Name="clearStudent" Height="34" Margin="0,12"
+                    Content="Удалить выбранного студента" Click="clearStudentButton"/>
+            <TextBlock DockPanel.Dock="Top" Text="Результат" Margin="0,0,0,6"/>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock x:Name="printResult" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="methodName" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
     </Grid>
 </Window>
